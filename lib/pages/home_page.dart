@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'recommend_page.dart';
 
-/// 第3课：有状态页面与 setState
-/// 把日记本卡片改造成 StatefulWidget，点击按钮后显示聊天界面
+/// 第4课：页面导航与路由跳转
+/// 聊天界面加一个"推荐奶茶"按钮，点击跳转到推荐奶茶页
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -10,7 +11,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  bool _showChat = false; // 控制日记本卡片 vs 聊天界面切换
+  bool _showChat = false;
 
   @override
   Widget build(BuildContext context) {
@@ -78,9 +79,7 @@ class _HomePageState extends State<HomePage> {
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
-              onPressed: () {
-                setState(() => _showChat = true); // 切换到聊天界面
-              },
+              onPressed: () => setState(() => _showChat = true),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFA9714B),
                 padding: const EdgeInsets.symmetric(vertical: 16),
@@ -100,10 +99,31 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _buildChat() {
-    return const Center(
-      child: Text(
-        '小张店员：\n没关系的，我陪你',
-        style: TextStyle(fontSize: 18, height: 1.8),
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Text(
+            '小张店员：\n没关系的，我陪你',
+            style: TextStyle(fontSize: 18, height: 1.8),
+          ),
+          const SizedBox(height: 32),
+          ElevatedButton(
+            onPressed: () {
+              // 第4课：Navigator.push 跳转到推荐奶茶页
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const RecommendPage()),
+              );
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFA9714B),
+              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
+            ),
+            child: const Text('看看推荐奶茶', style: TextStyle(color: Colors.white)),
+          ),
+        ],
       ),
     );
   }

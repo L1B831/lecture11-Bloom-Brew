@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import '../models/tea.dart';
+import 'tea_detail_page.dart';
 
-/// 第8课：用强类型 Tea 模型替代 Map<String, String>
+/// 第9课：Hero 转场 - 列表页卡片用 Hero 包裹，点击跳详情页
 class RecommendPage extends StatefulWidget {
   const RecommendPage({super.key});
 
@@ -12,7 +13,6 @@ class RecommendPage extends StatefulWidget {
 class _RecommendPageState extends State<RecommendPage> {
   Future<List<Tea>> _fetchTeas() async {
     await Future.delayed(const Duration(milliseconds: 800));
-    // 第8课：把 JSON 列表转成 Tea 对象列表
     return teaJsonList.map((json) => Tea.fromJson(json)).toList();
   }
 
@@ -38,10 +38,21 @@ class _RecommendPageState extends State<RecommendPage> {
               return Card(
                 margin: const EdgeInsets.only(bottom: 12),
                 child: ListTile(
-                  leading: const Icon(Icons.local_cafe, color: Color(0xFFA9714B)),
+                  // 第9课：Hero 包裹 leading 图标，与详情页同 tag
+                  leading: Hero(
+                    tag: 'tea-${tea.name}',
+                    child: const Icon(Icons.local_cafe, color: Color(0xFFA9714B)),
+                  ),
                   title: Text('${tea.brand} · ${tea.name}'),
                   subtitle: Text('${tea.kcal} kcal · 适合${tea.mood}'),
                   trailing: const Icon(Icons.chevron_right),
+                  // 第9课：点击跳转详情页，Hero 自动飞越
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => TeaDetailPage(tea: tea)),
+                    );
+                  },
                 ),
               );
             },

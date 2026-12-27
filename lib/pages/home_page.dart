@@ -109,9 +109,25 @@ class _HomePageState extends State<HomePage> {
             style: TextStyle(fontSize: 18, height: 1.8),
           ),
           const SizedBox(height: 32),
+          // 第6课：TextField 聊天输入框
+          TextField(
+            decoration: InputDecoration(
+              hintText: '和小张说说今天吧…',
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(999),
+              ),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+            ),
+            onSubmitted: (text) {
+              // 第6课：提交后简单回复
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text('小张：好的，我给你推荐一杯')),
+              );
+            },
+          ),
+          const SizedBox(height: 16),
           ElevatedButton(
             onPressed: () {
-              // 第4课：Navigator.push 跳转到推荐奶茶页
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const RecommendPage()),
